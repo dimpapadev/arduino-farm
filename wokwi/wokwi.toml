@@ -1,0 +1,50 @@
+# Wokwi VS Code extension config.
+# Docs: https://docs.wokwi.com/vscode/getting-started
+#
+# ── QUICK START ───────────────────────────────────────────────────────────────
+#
+#  Step 1 — Install arduino-cli (one-time, run in any terminal):
+#
+#    Windows (PowerShell):
+#      winget install ArduinoCLI.ArduinoCLI
+#      # or: choco install arduino-cli   (if you use Chocolatey)
+#
+#    Mac/Linux:
+#      curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
+#
+#  Step 2 — Install the AVR core + libraries (one-time):
+#
+#    arduino-cli core update-index
+#    arduino-cli core install arduino:avr
+#    arduino-cli lib install "OneWire" "DallasTemperature" "ArduinoJson"
+#
+#  Step 3 — Install the Wokwi VS Code extension (if not already):
+#    Extension id: wokwi.wokwi-vscode
+#    Get a free API token: https://wokwi.com/dashboard/ci
+#    F1 → "Wokwi: Request New License" — paste the token
+#
+#  Step 4 — Open this file in VS Code, then:
+#    F1 → "Wokwi: Start Simulator"
+#    Wokwi will auto-compile via the [toolchain] section below, then launch.
+#
+# ── ALTERNATIVE: Wokwi Online (no install needed) ─────────────────────────────
+#  Go to https://wokwi.com → New Project → Arduino Uno
+#  Paste the contents of laser_farm_controller.ino into the editor.
+#  Click the diagram.json tab and paste the contents of wokwi/diagram.json.
+#  Hit the Play button — it compiles in the browser.
+#
+# ── ALTERNATIVE: Arduino IDE ──────────────────────────────────────────────────
+#  Open laser_farm_controller/laser_farm_controller.ino in Arduino IDE.
+#  Sketch → Export Compiled Binary  (Ctrl+Alt+S)
+#  Copy the resulting .hex file to  wokwi/build/laser_farm_controller.ino.hex
+#  Then F1 → "Wokwi: Start Simulator"
+
+[wokwi]
+version = 1
+elf      = "build/laser_farm_controller.ino.elf"
+firmware = "build/laser_farm_controller.ino.hex"
+
+# Auto-compile before starting the simulator.
+# arduino-cli must be on PATH (see Step 1 above).
+[toolchain]
+compile = "arduino-cli compile --fqbn arduino:avr:uno --output-dir wokwi/build laser_farm_controller/laser_farm_controller.ino"

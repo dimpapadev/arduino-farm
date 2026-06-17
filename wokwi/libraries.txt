@@ -1,0 +1,6 @@
+# Wokwi library list — paste this into the Libraries panel or let Wokwi auto-install.
+# Servo is built into Arduino core — no entry needed.
+
+OneWire
+DallasTemperature
+ArduinoJson@6.21.5

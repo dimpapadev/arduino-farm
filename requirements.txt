@@ -1,0 +1,32 @@
+# Laser Farm — Raspberry Pi Python dependencies
+# Install: pip install -r requirements.txt --break-system-packages
+#
+# Arduino Library Manager dependencies (install in Arduino IDE):
+#   - OneWire           by Paul Stoffregen
+#   - DallasTemperature by Miles Burton
+#   - ArduinoJson       by Benoit Blanchon  (install v6.x, NOT v7)
+#   - Servo             (built-in)
+
+# ── Serial communication ──────────────────────────────────────────────────────
+pyserial>=3.5
+
+# ── Computer vision ───────────────────────────────────────────────────────────
+# YOLOv8 — use the CPU-only build on RPi 4
+ultralytics>=8.2.0
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+
+# ── Camera ────────────────────────────────────────────────────────────────────
+# picamera2 is pre-installed on RPi OS — no pip needed.
+# If running on a non-RPi for testing, mock it:
+#   pip install picamera2-mock
+
+# ── GPIO (RPi only, skip on dev machine) ─────────────────────────────────────
+# RPi.GPIO>=0.7.1
+# pigpio>=1.78           # only needed if adding direct RPi servo control
+
+# ── Phase 8: MQTT dashboard ───────────────────────────────────────────────────
+paho-mqtt>=2.0.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+# ujson>=5.8.0            # faster JSON; optional, standard json works fine

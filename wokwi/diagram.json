@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "author": "Laser Farm",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 200,
+      "left": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "moisture",
+      "top": 40,
+      "left": -60,
+      "rotate": 0,
+      "attrs": {
+        "label": "Moisture Sensor (A0) — CCW = dry (0%) | CW = wet (100%)"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp1",
+      "top": 210,
+      "left": -80,
+      "attrs": {
+        "temp": "23.5"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pullup",
+      "top": 175,
+      "left": -20,
+      "rotate": 90,
+      "attrs": {
+        "value": "4700",
+        "label": "4.7k pull-up"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "estop",
+      "top": 370,
+      "left": -20,
+      "attrs": {
+        "color": "red",
+        "label": "E-STOP (press = emergency stop)"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "pan_servo",
+      "top": 20,
+      "left": 600,
+      "attrs": {
+        "label": "Pan Servo (D9)"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "tilt_servo",
+      "top": 180,
+      "left": 600,
+      "attrs": {
+        "label": "Tilt Servo (D10)"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pump_led",
+      "top": 360,
+      "left": 540,
+      "attrs": {
+        "color": "blue",
+        "label": "PUMP relay"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pump",
+      "top": 360,
+      "left": 490,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "laser_led",
+      "top": 430,
+      "left": 540,
+      "attrs": {
+        "color": "red",
+        "label": "LASER TTL"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_laser",
+      "top": 430,
+      "left": 490,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "status_led",
+      "top": 500,
+      "left": 540,
+      "attrs": {
+        "color": "limegreen",
+        "label": "STATUS (D13)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_status",
+      "top": 500,
+      "left": 490,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    ["moisture:VCC",      "uno:5V",       "red",    []],
+    ["moisture:GND",      "uno:GND.1",    "black",  []],
+    ["moisture:SIG",      "uno:A0",       "green",  []],
+
+    ["temp1:VCC",         "uno:3.3V",     "red",    []],
+    ["temp1:GND",         "uno:GND.1",    "black",  []],
+    ["temp1:DQ",          "uno:2",        "yellow", []],
+    ["r_pullup:1",        "uno:3.3V",     "red",    []],
+    ["r_pullup:2",        "uno:2",        "yellow", []],
+
+    ["uno:3",             "r_pump:1",     "blue",   []],
+    ["r_pump:2",          "pump_led:A",   "blue",   []],
+    ["pump_led:K",        "uno:GND.1",    "black",  []],
+
+    ["pan_servo:PWM",     "uno:9",        "orange", []],
+    ["pan_servo:V+",      "uno:5V",       "red",    []],
+    ["pan_servo:GND",     "uno:GND.1",    "black",  []],
+
+    ["tilt_servo:PWM",    "uno:10",       "orange", []],
+    ["tilt_servo:V+",     "uno:5V",       "red",    []],
+    ["tilt_servo:GND",    "uno:GND.1",    "black",  []],
+
+    ["uno:11",            "r_laser:1",    "red",    []],
+    ["r_laser:2",         "laser_led:A",  "red",    []],
+    ["laser_led:K",       "uno:GND.1",    "black",  []],
+
+    ["estop:1.l",         "uno:12",       "orange", []],
+    ["estop:2.l",         "uno:GND.1",    "black",  []],
+
+    ["uno:13",            "r_status:1",   "limegreen", []],
+    ["r_status:2",        "status_led:A", "limegreen", []],
+    ["status_led:K",      "uno:GND.1",    "black",  []]
+  ],
+  "dependencies": {}
+}
